@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narrative OS — Now Streaming Ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,440;0,9..144,560;0,9..144,680;1,9..144,440&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0915;
+  --panel:#161226;
+  --panel-2:#1E1733;
+  --hairline:#332A52;
+  --text:#F3EFFA;
+  --muted:#A199BF;
+  --muted-2:#6E6390;
+  --stamp:#FF5FA2;
+  --stamp-dim:#B8407A;
+  --signal:#00E6C3;
+  --violet:#9B5CFF;
+  --orange:#FF9248;
+  --yellow:#FFD23F;
+  --paper:#FCEFFB;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><g transform="rotate(45 20 20)"><rect x="17" y="6" width="6" height="22" rx="2" fill="%23FCEFFB" stroke="%23332A52" stroke-width="1"/><polygon points="17,28 23,28 20,36" fill="%23FF9248" stroke="%23332A52" stroke-width="1"/><rect x="17" y="4" width="6" height="5" rx="1.5" fill="%2300E6C3" stroke="%23332A52" stroke-width="1"/></g><circle cx="29" cy="9" r="1.6" fill="%23FFD23F"/><circle cx="33" cy="14" r="1" fill="%23FF5FA2"/><circle cx="27" cy="14" r="1" fill="%239B5CFF"/></svg>') 4 36, auto;
+}
+a, button, .card, [onclick]{
+  cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><g transform="rotate(45 20 20)"><rect x="17" y="6" width="6" height="22" rx="2" fill="%23FCEFFB" stroke="%23FF5FA2" stroke-width="1.4"/><polygon points="17,28 23,28 20,36" fill="%23FF9248" stroke="%23FF5FA2" stroke-width="1.4"/><rect x="17" y="4" width="6" height="5" rx="1.5" fill="%2300E6C3" stroke="%23FF5FA2" stroke-width="1.4"/></g><circle cx="29" cy="9" r="1.8" fill="%23FFD23F"/><circle cx="33" cy="14" r="1.2" fill="%23FF5FA2"/><circle cx="27" cy="15" r="1.2" fill="%239B5CFF"/></svg>') 4 36, pointer;
+}
+
+/* ---------- sparkle trail ---------- */
+.sparkle{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:99999;
+  font-size:14px;line-height:1;will-change:transform,opacity;
+  animation:sparkleFade .85s ease-out forwards;
+}
+@keyframes sparkleFade{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotate(0deg);}
+  35%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(45deg);}
+  100%{opacity:0;transform:translate(-50%,-90%) scale(.3) rotate(120deg);}
+}
+::selection{background:var(--stamp);color:#0B0E11;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:560;margin:0;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+button{font-family:inherit;cursor:pointer;}
+
+/* ---------- progress bar ---------- */
+#progressBar{
+  position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--stamp),var(--signal));
+  width:0%;z-index:999;transition:width .08s linear;
+}
+
+/* ---------- top nav ---------- */
+.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 48px;
+  background:linear-gradient(to bottom, rgba(11,14,17,.92), rgba(11,14,17,0));
+  backdrop-filter:blur(2px);
+}
+.brand{display:flex;align-items:baseline;gap:10px;}
+.brand .stamp-mark{
+  width:30px;height:30px;border:1.5px solid var(--stamp);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';
+  font-size:11px;color:var(--stamp);transform:rotate(-8deg);flex-shrink:0;
+}
+.brand-text{font-family:'Fraunces',serif;font-weight:680;font-size:20px;letter-spacing:.3px;}
+.brand-sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted-2);letter-spacing:1.5px;text-transform:uppercase;margin-left:8px;}
+.navlinks{display:flex;gap:28px;align-items:center;}
+.navlinks a{font-size:13px;color:var(--muted);transition:color .2s;letter-spacing:.2px;}
+.navlinks a:hover, .navlinks a:focus-visible{color:var(--text);}
+.search-toggle{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--hairline);
+  background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;
+  color:var(--muted);transition:all .2s;
+}
+.search-toggle:hover{border-color:var(--stamp);color:var(--stamp);}
+
+/* ---------- search overlay ---------- */
+#searchOverlay{
+  position:fixed;inset:0;z-index:900;background:rgba(8,10,12,.88);backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:center;padding-top:14vh;
+}
+#searchOverlay.active{display:flex;}
+.search-box{width:min(640px,90vw);}
+.search-box input{
+  width:100%;background:transparent;border:none;border-bottom:1.5px solid var(--hairline);
+  color:var(--paper);font-family:'Fraunces',serif;font-size:32px;font-weight:440;
+  padding:10px 4px;outline:none;
+}
+.search-box input::placeholder{color:var(--muted-2);}
+.search-box input:focus{border-color:var(--stamp);}
+.search-results{margin-top:18px;display:flex;flex-direction:column;gap:6px;}
+.search-result-row{
+  padding:10px 6px;border-radius:6px;display:flex;justify-content:space-between;gap:14px;
+  color:var(--muted);font-size:14px;transition:background .15s;
+}
+.search-result-row:hover{background:rgba(255,255,255,.04);color:var(--text);}
+.search-hint{margin-top:18px;color:var(--muted-2);font-size:12px;font-family:'IBM Plex Mono';}
+
+/* ---------- views ---------- */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ===== HOME ===== */
+#home{padding-bottom:100px;}
+.hero{
+  min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 48px 86px;position:relative;
+  background:
+    radial-gradient(ellipse 70% 55% at 75% 0%, rgba(0,230,195,.22), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 8% 10%, rgba(155,92,255,.25), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 30% 100%, rgba(255,95,162,.18), transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 90%, rgba(255,146,72,.16), transparent 60%),
+    linear-gradient(180deg, #0B0915 0%, #110D1E 60%, #0B0915 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 60% 30%, black, transparent 75%);
+  pointer-events:none;
+}
+.hero-ticker{
+  font-family:'IBM Plex Mono';font-size:11px;letter-spacing:2px;color:var(--stamp);
+  text-transform:uppercase;opacity:0;animation:riseIn .8s .15s forwards;
+  display:flex;align-items:center;gap:10px;margin-bottom:22px;
+}
+.hero-ticker .dot{width:6px;height:6px;border-radius:50%;background:var(--stamp);animation:pulse 2s infinite;}
+.hero h1{
+  font-size:clamp(40px,6.4vw,92px);line-height:0.98;letter-spacing:-1.5px;max-width:14ch;
+  opacity:0;animation:riseIn .9s .3s forwards;
+}
+.hero h1 em{font-style:italic;color:var(--stamp);}
+.hero p.dek{
+  margin-top:26px;font-size:17px;line-height:1.65;color:var(--muted);max-width:540px;
+  opacity:0;animation:riseIn .9s .5s forwards;
+}
+.hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:riseIn .9s .65s forwards;}
+.btn-primary{
+  background:var(--paper);color:#0B0E11;border:none;padding:14px 26px;border-radius:30px;
+  font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;transition:transform .2s, box-shadow .2s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(244,241,234,.15);}
+.btn-ghost{
+  border:1px solid var(--hairline);color:var(--text);padding:14px 24px;border-radius:30px;
+  font-size:14px;background:rgba(255,255,255,.02);transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--signal);color:var(--signal);}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+.intro-block{
+  max-width:740px;margin:0 auto;padding:90px 48px 40px;text-align:center;
+}
+.intro-block .eyebrow{
+  font-family:'IBM Plex Mono';font-size:11px;letter-spacing:2px;color:var(--muted-2);
+  text-transform:uppercase;margin-bottom:18px;
+}
+.intro-block p{font-size:20px;line-height:1.7;color:var(--muted);}
+.intro-block p strong{color:var(--text);font-weight:500;}
+.intro-block .sign-off{margin-top:22px;font-family:'Fraunces',serif;font-style:italic;color:var(--text);font-size:18px;}
+
+/* ---------- rows ---------- */
+.row-section{padding:46px 0 8px;}
+.row-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 48px;margin-bottom:18px;}
+.row-head h2{font-size:24px;letter-spacing:-.3px;}
+.row-head .row-meta{font-family:'IBM Plex Mono';font-size:11px;color:var(--muted-2);text-transform:uppercase;letter-spacing:1.2px;}
+.row-scroll{
+  display:flex;gap:18px;overflow-x:auto;padding:6px 48px 26px;scroll-snap-type:x proximity;
+  scrollbar-width:none;
+}
+.row-scroll::-webkit-scrollbar{display:none;}
+.card{
+  scroll-snap-align:start;flex:0 0 auto;width:300px;border-radius:14px;
+  background:linear-gradient(155deg, var(--panel-2), var(--panel));
+  border:1px solid var(--hairline);overflow:hidden;cursor:pointer;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .35s;
+  display:flex;flex-direction:column;
+}
+.card:hover, .card:focus-visible{
+  transform:translateY(-8px) scale(1.015);border-color:var(--stamp-dim);
+  box-shadow:0 24px 48px rgba(0,0,0,.45);
+}
+.card-art{
+  height:148px;position:relative;display:flex;align-items:flex-end;padding:14px;
+  background-size:cover;background-position:center;
+}
+.card-art .badge{
+  font-family:'IBM Plex Mono';font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  background:rgba(11,14,17,.55);border:1px solid rgba(255,255,255,.12);color:var(--paper);
+  padding:5px 9px;border-radius:20px;backdrop-filter:blur(4px);
+}
+.card-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.card-body h3{font-size:16.5px;line-height:1.3;letter-spacing:-.2px;}
+.card-body .card-sub{font-size:12.5px;color:var(--muted);line-height:1.5;}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;}
+.card-foot .meta{font-family:'IBM Plex Mono';font-size:10.5px;color:var(--muted-2);}
+.bookmark-dot{width:7px;height:7px;border-radius:50%;background:var(--hairline);transition:background .3s;}
+.bookmark-dot.read{background:var(--stamp);}
+
+/* genre art gradients, generated, no external images */
+.art-1{background:radial-gradient(135% 110% at 80% 0%, #FF5FA2 0%, #5A1240 38%, #0B0915 72%);}
+.art-2{background:radial-gradient(135% 110% at 20% 0%, #9B5CFF 0%, #2C1359 38%, #0B0915 72%);}
+.art-3{background:radial-gradient(135% 110% at 80% 100%, #FF9248 0%, #5C2A0E 38%, #0B0915 72%);}
+.art-4{background:radial-gradient(135% 110% at 20% 100%, #00E6C3 0%, #0A4A40 38%, #0B0915 72%);}
+.art-5{background:radial-gradient(135% 110% at 50% 0%, #FFD23F 0%, #5C4406 38%, #0B0915 72%);}
+.art-6{background:radial-gradient(135% 110% at 50% 100%, #FF5FA2 0%, #2C1359 45%, #0B0915 78%);}
+
+footer.site-foot{
+  margin-top:60px;padding:50px 48px 70px;border-top:1px solid var(--hairline);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--muted-2);font-size:13px;
+}
+
+/* ===== READER ===== */
+#reader{min-height:100vh;}
+.reader-hero{
+  padding:160px 48px 60px;position:relative;
+  background:linear-gradient(180deg, rgba(20,24,28,.6), var(--ink) 90%);
+}
+.reader-back{
+  position:fixed;top:24px;left:48px;z-index:600;display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--muted);background:rgba(11,14,17,.6);backdrop-filter:blur(6px);
+  padding:9px 16px 9px 12px;border-radius:30px;border:1px solid var(--hairline);transition:all .2s;
+}
+.reader-back:hover{color:var(--text);border-color:var(--stamp-dim);}
+.reader-meta-row{
+  display:flex;gap:14px;align-items:center;font-family:'IBM Plex Mono';font-size:11px;
+  color:var(--stamp);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:22px;
+}
+.reader-hero h1{font-size:clamp(30px,5vw,58px);line-height:1.05;letter-spacing:-1px;max-width:18ch;}
+.reader-dek{margin-top:18px;font-size:18px;color:var(--muted);max-width:600px;line-height:1.6;}
+.reader-stats{
+  display:flex;gap:24px;margin-top:34px;padding-top:24px;border-top:1px solid var(--hairline);
+  font-family:'IBM Plex Mono';font-size:11.5px;color:var(--muted-2);flex-wrap:wrap;
+}
+.bookmark-btn{
+  display:inline-flex;align-items:center;gap:8px;margin-top:30px;padding:10px 18px;
+  border:1px solid var(--hairline);border-radius:30px;font-size:13px;color:var(--muted);
+  background:rgba(255,255,255,.02);transition:all .25s;position:relative;overflow:visible;
+}
+.bookmark-btn:hover{border-color:var(--stamp);color:var(--stamp);}
+.bookmark-btn.stamped{border-color:var(--stamp);color:var(--stamp);}
+.stamp-pop{
+  position:absolute;left:50%;top:50%;width:64px;height:64px;border:2.5px solid var(--stamp);
+  border-radius:50%;transform:translate(-50%,-50%) scale(0) rotate(-18deg);
+  display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';
+  font-size:8.5px;color:var(--stamp);text-align:center;line-height:1.2;pointer-events:none;opacity:0;
+}
+.stamp-pop.fire{animation:stampFire .7s cubic-bezier(.2,1.4,.4,1) forwards;}
+@keyframes stampFire{
+  0%{transform:translate(-50%,-50%) scale(2.4) rotate(-18deg);opacity:0;}
+  45%{transform:translate(-50%,-50%) scale(0.92) rotate(-18deg);opacity:1;}
+  60%{transform:translate(-50%,-50%) scale(1.05) rotate(-18deg);opacity:1;}
+  100%{transform:translate(-50%,-50%) scale(1) rotate(-18deg);opacity:1;}
+}
+
+.reader-body{
+  max-width:680px;margin:0 auto;padding:10px 48px 120px;font-size:18px;line-height:1.85;color:#D8D5CD;
+}
+.reader-body p{margin:0 0 26px;}
+.reader-body h3{font-size:22px;margin:46px 0 18px;color:var(--text);}
+.reader-body strong{color:var(--text);}
+.reader-body em{color:var(--stamp);font-style:italic;}
+.reader-body blockquote{
+  margin:36px 0;padding:4px 0 4px 22px;border-left:2px solid var(--stamp);
+  font-family:'Fraunces',serif;font-style:italic;font-size:21px;color:var(--text);
+}
+.pull-stat{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:40px 0;
+  padding:22px 24px;background:var(--panel);border:1px solid var(--hairline);border-radius:12px;
+}
+.pull-stat .num{font-family:'Fraunces',serif;font-size:40px;color:var(--signal);}
+.pull-stat .label{font-size:13px;color:var(--muted);}
+
+/* social posts */
+.li-post{
+  background:var(--panel);border:1px solid var(--hairline);border-radius:14px;padding:26px 28px;
+  margin:0 0 22px;font-size:15.5px;line-height:1.65;color:#D8D5CD;white-space:pre-line;
+}
+.li-post .li-tag{
+  font-family:'IBM Plex Mono';font-size:10px;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--signal);margin-bottom:12px;display:block;
+}
+
+/* emails */
+.email-card{
+  background:var(--panel);border:1px solid var(--hairline);border-radius:14px;margin-bottom:28px;overflow:hidden;
+}
+.email-head{padding:18px 24px;border-bottom:1px solid var(--hairline);background:var(--panel-2);}
+.email-head .subj{font-family:'Fraunces',serif;font-size:19px;color:var(--text);}
+.email-head .prev{font-size:13px;color:var(--muted);margin-top:6px;}
+.email-head .goal{font-family:'IBM Plex Mono';font-size:10px;color:var(--stamp);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;display:block;}
+.email-body{padding:24px;font-size:15.5px;line-height:1.75;color:#D8D5CD;white-space:pre-line;}
+.email-cta{
+  display:inline-block;margin-top:14px;background:var(--stamp);color:#0B0E11;font-weight:600;
+  padding:11px 22px;border-radius:8px;font-size:13.5px;border:none;font-family:inherit;
+}
+
+/* shorts */
+.short-card{
+  background:var(--panel);border:1px solid var(--hairline);border-radius:14px;padding:0;margin-bottom:26px;overflow:hidden;
+}
+.short-head{padding:18px 24px;background:var(--panel-2);border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;}
+.short-head h4{font-size:18px;}
+.short-head .runtime{font-family:'IBM Plex Mono';font-size:11px;color:var(--muted-2);}
+.short-body{padding:22px 24px;font-size:15px;line-height:1.8;}
+.scene-dir{
+  font-family:'IBM Plex Mono';font-size:11.5px;color:var(--signal);text-transform:uppercase;
+  letter-spacing:.5px;margin-top:18px;margin-bottom:4px;
+}
+.short-line{margin:0 0 6px;color:#D8D5CD;}
+
+/* transcript */
+.transcript-line{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start;}
+.transcript-speaker{
+  flex:0 0 92px;font-family:'IBM Plex Mono';font-size:11px;text-transform:uppercase;
+  letter-spacing:1px;padding-top:4px;color:var(--muted-2);
+}
+.transcript-speaker.cfo{color:var(--stamp);}
+.transcript-speaker.arc{color:var(--signal);}
+.transcript-text{flex:1;font-size:17px;line-height:1.75;color:#D8D5CD;}
+.transcript-text em{color:var(--text);font-style:italic;}
+.stage{
+  font-family:'IBM Plex Mono';font-size:11.5px;color:var(--muted-2);font-style:italic;
+  margin:20px 0 20px 108px;
+}
+
+/* continue reading row inside reader */
+.continue-row{max-width:1100px;margin:60px auto 0;padding:0 48px;}
+.continue-row h3{font-size:18px;margin-bottom:16px;color:var(--muted);font-family:'IBM Plex Mono';font-size:11px;letter-spacing:1.5px;text-transform:uppercase;}
+
+@media (max-width:720px){
+  .topnav{padding:16px 20px;}
+  .navlinks{display:none;}
+  .hero{padding:0 22px 60px;}
+  .intro-block{padding:70px 22px 20px;}
+  .row-head, .row-scroll{padding-left:22px;padding-right:22px;}
+  .reader-hero{padding:120px 22px 40px;}
+  .reader-body{padding:10px 22px 100px;}
+  .reader-back{left:16px;top:16px;padding:7px 12px 7px 10px;}
+  .transcript-line{flex-direction:column;gap:4px;}
+  .transcript-speaker{flex:none;}
+  .stage{margin-left:0;}
+  .card{width:78vw;}
+}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<nav class="topnav">
+  <a href="#/" class="brand" onclick="goHome()">
+    <span class="stamp-mark">N·OS</span>
+    <span class="brand-text">Narrative OS</span>
+    <span class="brand-sub">Now Streaming Ideas</span>
+  </a>
+  <div class="navlinks">
+    <a href="#" onclick="scrollToRow('row-featured');return false;">Featured</a>
+    <a href="#" onclick="scrollToRow('row-launch');return false;">Launch Desk</a>
+    <a href="#" onclick="scrollToRow('row-social');return false;">Social</a>
+    <a href="#" onclick="scrollToRow('row-inbox');return false;">Inbox</a>
+    <a href="#" onclick="scrollToRow('row-shorts');return false;">Shorts</a>
+    <a href="#" onclick="scrollToRow('row-originals');return false;">Originals</a>
+    <button class="search-toggle" aria-label="Search" onclick="toggleSearch(true)">⌕</button>
+  </div>
+</nav>
+
+<div id="searchOverlay" onclick="if(event.target===this)toggleSearch(false)">
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search the library…" autocomplete="off" oninput="renderSearch(this.value)">
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-hint">Press <strong>Esc</strong> to close · <strong>/</strong> to search from anywhere</div>
+  </div>
+</div>
+
+<!-- ================= HOME ================= -->
+<main id="home" class="view active">
+  <section class="hero">
+    <div class="hero-ticker"><span class="dot"></span>ORIGINAL WRITING & POSITIONING SAMPLES · BUILT FOR AERCHAIN'S PRODUCT MARKETING ASSOCIATE ROLE</div>
+    <h1>Procurement has<br>a story now.<br><em>I wrote the script.</em></h1>
+    <p class="dek">Six genres. One writer. A library of original pieces imagining the kind of work a Product Marketing Associate at Aerchain would actually ship: positioning, launch narrative, sales enablement, social, email and video, built around the Spend Operating System.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToRow('row-featured')">Start watching <span>→</span></button>
+      <button class="btn-ghost" onclick="scrollToRow('row-originals')">Jump to the signature piece</button>
+    </div>
+  </section>
+
+  <div class="intro-block">
+    <div class="eyebrow">Before you scroll</div>
+    <p>Instead of attaching PDFs, I wanted to build something people would actually enjoy exploring. <strong>Narrative OS</strong> is an interactive library of original positioning, narrative and enablement samples, written the way a Product Marketing Associate would write for Aerchain: messaging that has to survive a CFO's first objection, a launch that has to make a crowded category sound new, an email that has to earn a 20-minute meeting.</p>
+    <p class="sign-off">Nothing here has been published anywhere. It was all written for this application, by me, for you.</p>
+  </div>
+
+  <div class="intro-block" style="max-width:600px;margin-top:0;">
+    <div class="eyebrow">A note, before you read</div>
+    <p style="font-size:16px;color:var(--muted);line-height:1.8;">I spent about a week on this. Read through Aerchain's site, your funding news, your customer stories, and whatever I could find on how your team talks about procurement. Wrote everything from scratch after that. Nothing here is copied or paraphrased from anything published, it's just my attempt at writing the way I think a Product Marketing Associate here would write.</p>
+    <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-top:14px;">Early in my career, but not in curiosity. I care about good work, thoughtful execution, and ideas that actually land.</p>
+    <div style="margin-top:26px;padding-top:22px;border-top:1px solid var(--hairline);font-size:14px;color:var(--muted-2);line-height:1.9;">
+      <strong style="color:var(--text);">Sailakshmi Sri R.</strong><br>
+      MBA Marketing, Sri Sathya Sai Institute of Higher Learning<br>
+      sailakshmisrii18@gmail.com · +91 8247016315<br>
+      <a href="https://linkedin.com/in/sai-lakshmi-sri" style="color:var(--stamp);" target="_blank">linkedin.com/in/sai-lakshmi-sri</a><br>
+      Spec ads: <a href="https://drive.google.com/drive/folders/11b8g65U05H_lx2vDeiNaKJscgNc-YSR0" style="color:var(--signal);" target="_blank">view folder</a>
+    </div>
+  </div>
+
+  <section class="row-section" id="row-featured">
+    <div class="row-head"><h2>Featured Stories</h2><span class="row-meta">Long-form · 1 title</span></div>
+    <div class="row-scroll">
+      <div class="card" tabindex="0" onclick="openPiece('article1')" onkeypress="if(event.key==='Enter')openPiece('article1')">
+        <div class="card-art art-1"><span class="badge">Long Read · 7 min</span></div>
+        <div class="card-body">
+          <h3>The Quietest Room in the Building</h3>
+          <p class="card-sub">Why "AI procurement platform" undersells the category, and how positioning it as the quietest function in the building made it the most interesting one.</p>
+        </div>
+        <div class="card-foot"><span class="meta">FEATURED STORIES</span><span class="bookmark-dot" id="dot-article1"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row-section" id="row-launch">
+    <div class="row-head"><h2>Launch Desk</h2><span class="row-meta">Positioning · 1 doc</span></div>
+    <div class="row-scroll">
+      <div class="card" tabindex="0" onclick="openPiece('launch')">
+        <div class="card-art art-6"><span class="badge">Messaging Doc + Battlecard</span></div>
+        <div class="card-body">
+          <h3>Positioning First Pass</h3>
+          <p class="card-sub">A one-pager turning a single feature into a category position, plus a sales battlecard for the objection every rep hears first.</p>
+        </div>
+        <div class="card-foot"><span class="meta">LAUNCH DESK</span><span class="bookmark-dot" id="dot-launch"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row-section" id="row-social">
+    <div class="row-head"><h2>Social Spotlight</h2><span class="row-meta">LinkedIn · 6 posts</span></div>
+    <div class="row-scroll">
+      <div class="card" tabindex="0" onclick="openPiece('social')">
+        <div class="card-art art-2"><span class="badge">LinkedIn · 6 posts</span></div>
+        <div class="card-body">
+          <h3>Six Voices, One Inbox</h3>
+          <p class="card-sub">Six social posts pressure-testing the same positioning in six registers: story, opinion, founder voice, data, humour and a thread starter.</p>
+        </div>
+        <div class="card-foot"><span class="meta">SOCIAL SPOTLIGHT</span><span class="bookmark-dot" id="dot-social"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row-section" id="row-inbox">
+    <div class="row-head"><h2>Inbox Premieres</h2><span class="row-meta">Email campaign · 3 parts</span></div>
+    <div class="row-scroll">
+      <div class="card" tabindex="0" onclick="openPiece('emails')">
+        <div class="card-art art-3"><span class="badge">3-Part Series</span></div>
+        <div class="card-body">
+          <h3>Meet First Pass</h3>
+          <p class="card-sub">A fictional go-to-market email sequence for a new feature launch, built to move a buyer from "interesting" to "book the call."</p>
+        </div>
+        <div class="card-foot"><span class="meta">INBOX PREMIERES</span><span class="bookmark-dot" id="dot-emails"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row-section" id="row-shorts">
+    <div class="row-head"><h2>Shorts Studio</h2><span class="row-meta">Video scripts · 4 cuts</span></div>
+    <div class="row-scroll">
+      <div class="card" tabindex="0" onclick="openPiece('shorts')">
+        <div class="card-art art-4"><span class="badge">4 Scripts · ~50s each</span></div>
+        <div class="card-body">
+          <h3>Made For Scrolling</h3>
+          <p class="card-sub">Four product-marketing video scripts built for sound off, thumb up, and a hook that earns the next twelve seconds.</p>
+        </div>
+        <div class="card-foot"><span class="meta">SHORTS STUDIO</span><span class="bookmark-dot" id="dot-shorts"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row-section" id="row-originals">
+    <div class="row-head"><h2>Narrative Originals</h2><span class="row-meta">The signature piece</span></div>
+    <div class="row-scroll">
+      <div class="card" tabindex="0" onclick="openPiece('coffee')">
+        <div class="card-art art-5"><span class="badge">Transcript · 6 min</span></div>
+        <div class="card-body">
+          <h3>Coffee With Arc</h3>
+          <p class="card-sub">The customer conversation every messaging doc claims to be based on. A CFO, an AI agent, and the objection that decides the deal.</p>
+        </div>
+        <div class="card-foot"><span class="meta">NARRATIVE ORIGINALS</span><span class="bookmark-dot" id="dot-coffee"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div>Narrative OS, an application, not a product. Written for Aerchain's Product Marketing Associate role.<br>Not everything shows up on a resume, but I'd like to show up and learn.</div>
+    <div>sailakshmisrii18@gmail.com · <a href="https://linkedin.com/in/sai-lakshmi-sri" style="color:var(--stamp);" target="_blank">linkedin.com/in/sai-lakshmi-sri</a><br>Spec ads: <a href="https://drive.google.com/drive/folders/11b8g65U05H_lx2vDeiNaKJscgNc-YSR0" style="color:var(--signal);" target="_blank">drive folder</a></div>
+  </footer>
+</main>
+
+<!-- ================= READER ================= -->
+<div id="reader" class="view">
+  <a href="#" class="reader-back" onclick="goHome();return false;">← Back to library</a>
+  <div id="readerContent"></div>
+</div>
+
+<script>
+/* ================= MAGIC PENCIL SPARKLE TRAIL ================= */
+(function(){
+  const colors = ['#FF5FA2','#9B5CFF','#00E6C3','#FFD23F','#FF9248'];
+  const glyphs = ['✦','✧','✨','⋆','✺'];
+  let lastSpawn = 0;
+  document.addEventListener('mousemove', function(e){
+    const now = performance.now();
+    if(now - lastSpawn < 45) return;
+    lastSpawn = now;
+    const el = document.createElement('span');
+    el.className = 'sparkle';
+    el.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    el.style.left = (e.clientX + (Math.random()*16-8)) + 'px';
+    el.style.top = (e.clientY + (Math.random()*16-8)) + 'px';
+    el.style.color = colors[Math.floor(Math.random()*colors.length)];
+    el.style.fontSize = (10 + Math.random()*10) + 'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 900);
+  }, {passive:true});
+})();
+
+/* ================= CONTENT DATA ================= */
+const PIECES = {
+
+article1: {
+  badge:"Featured Stories",
+  title:"The Quietest Room in the Building",
+  dek:"Why 'AI procurement platform' undersells the category, and how naming the function instead of the feature changes the whole pitch.",
+  readTime:"7 min read",
+  date:"Original piece",
+  body:`
+  <p>Priya has forty-one tabs open. She knows the exact number because she counted them during a vendor call that's been "almost wrapping up" for nineteen minutes. Three tabs are the same ERP screen, stuck on a loading spinner since lunch. One tab is an Excel sheet that someone, at some point, decided was fine for tracking a four-million-dollar decision. Two tabs are Gmail. The rest are Slack threads where someone says "circling back" and means it as a threat.</p>
+
+  <p>This isn't a bad day. This is a normal Tuesday.</p>
+
+  <h3>Nobody writes a TED talk about procurement</h3>
+  <p>Sales gets the stage. Customer success gets the case study with the smiling headshot. Procurement gets a line in a board deck that says "cost optimisation, ongoing." It's the function every company depends on, and almost nobody outside it can describe what it actually does. Ask someone in marketing and you'll get a shrug, then "buying stuff, I think."</p>
+
+  <p>That invisibility turned out to help. Because nobody was watching, procurement teams quietly built one of the messiest, most patched-together workflows in the company. Five tools that don't talk to each other. A negotiation process that lives entirely in one person's head. An approval chain where someone manually copies numbers from one screen to another, every time, because the two systems were never built to connect.</p>
+
+  <p>That mess is exactly what AI is good at fixing. Not because AI is magic. Because the work was already repetitive, well-defined, and badly documented in the worst possible format: a person's memory.</p>
+
+  <div class="pull-stat">
+    <span class="num">80%</span>
+    <span class="label">of a typical procurement week, by some industry estimates, goes to tasks that never needed a human opinion. Chasing approvals. Re-typing data. Reformatting the same RFP for the fourth vendor this month.</span>
+  </div>
+
+  <h3>What's actually different, not what's promised</h3>
+  <p>Three things are quietly changing inside procurement teams right now.</p>
+
+  <p><strong>Intake.</strong> Someone in finance used to send a rambling Slack message — "hey can we get a new vendor for the conference booths, need it by march, budget is tight-ish" — and a procurement analyst would spend twenty minutes turning that into a proper request with the right fields and approvers. Now an agent does that conversion in seconds, and only asks a question if it's genuinely stuck. The analyst reviews instead of types.</p>
+
+  <p><strong>First-round negotiation.</strong> Nobody enjoys the opening volley of a negotiation. It's mostly theatre: a padded opening quote, a padded counter, a few emails confirming both sides are serious. An agent can run that first round using real market data instead of gut feeling, then hand it to a human right when the conversation actually gets interesting.</p>
+
+  <p><strong>The renewal nobody flagged.</strong> Every procurement team has a story about a contract that auto-renewed because the reminder lived in someone's head, and that someone was on leave. An AI agent watching spend patterns doesn't take leave. It notices the contract expiring in six weeks, or the vendor whose pricing crept up 14% without anyone renegotiating.</p>
+
+  <h3>It isn't magic</h3>
+  <p>It would be dishonest to skip this part. AI doesn't replace the moment a procurement director walks away from a deal because something about the vendor's tone felt off. It doesn't replace the moment a buyer picks the slightly pricier supplier because the cheap one has a habit of disappearing mid-project. Those calls stay human.</p>
+
+  <p>What changes is how much attention a person has left for the calls that matter. Cut forty-one tabs down to four, and the fifth thing Priya looks at all day might actually be the thing that needed her.</p>
+
+  <blockquote>The goal was never a procurement team that does less. It was a procurement team that finally gets to do the part of the job they were hired for.</blockquote>
+
+  <p>Priya's laptop closed at 6:04pm last Thursday. She checked the time twice because it felt like a mistake. It wasn't.</p>
+  `
+},
+
+launch: {
+  badge:"Launch Desk",
+  title:"Positioning First Pass",
+  dek:"A one-pager turning a single feature into a category position, plus a sales battlecard for the objection every rep hears in the first five minutes.",
+  readTime:"6 min read",
+  date:"Original messaging doc",
+  body:`
+  <p style="color:var(--muted-2);font-size:13px;font-family:'IBM Plex Mono';text-transform:uppercase;letter-spacing:1px;">Internal positioning doc · for sales, success and demand gen</p>
+
+  <h3>One-line position</h3>
+  <blockquote>First Pass is the agent that opens every vendor negotiation before a human reads the first quote.</blockquote>
+
+  <h3>What it is not</h3>
+  <p>Not an "AI assistant" that drafts emails for you to send. Not a chatbot bolted onto an RFQ form. First Pass actually runs the opening round of a negotiation, end to end, against live market benchmarks, and only stops when the conversation needs a human judgment call.</p>
+
+  <h3>Who feels this first</h3>
+  <p>Procurement leads running high-volume, low-complexity categories: facilities, software renewals, indirect spend. The categories nobody wants to spend a Tuesday on, and the ones that quietly bleed margin when nobody's watching them closely.</p>
+
+  <div class="pull-stat">
+    <span class="num">3 rounds</span>
+    <span class="label">is roughly how much earlier negotiators report stepping in, with a stronger opening position than they'd have built manually. That's the number sales should lead with, not "automation."</span>
+  </div>
+
+  <h3>Three messages, by audience</h3>
+  <p><strong>To the CFO:</strong> Every renewal gets reviewed before it auto-renews at a higher rate. Nothing slips through because nobody had thirty seconds to check.</p>
+  <p><strong>To the procurement lead:</strong> The opening round of negotiation, the part you've never enjoyed, runs itself. You join when the conversation gets interesting.</p>
+  <p><strong>To the buyer on the team:</strong> You stop re-typing the same opening email for the fourth vendor this month. The agent already benchmarked the category before your coffee finished brewing.</p>
+
+  <h3>Battlecard: "We already use a procurement tool"</h3>
+  <p><em>What they mean:</em> usually an e-procurement or purchase-order system that manages approvals after a decision is made, not before.</p>
+  <p><em>What to say:</em> "That's the system of record. First Pass is the system that does the negotiating before there's a record to keep. Most teams run both, they're not solving the same problem."</p>
+  <p><em>Proof point to use:</em> the renewal-catch story. A contract that auto-renewed at a 9% increase because no human had it on a calendar. First Pass would have flagged it six weeks out.</p>
+
+  <h3>What we don't claim</h3>
+  <p>We don't claim it replaces a senior negotiator on a strategic, multi-year deal. We don't claim it removes the human from anything that touches relationship or risk. The category we're building is "give procurement back its attention," not "remove procurement." Every piece of messaging should survive that test before it ships.</p>
+  `
+},
+
+social: {
+  badge:"Social Spotlight",
+  title:"Six Voices, One Inbox",
+  dek:"Every post written in a different register. Same desk, same brand, six completely different ways of showing up on a feed.",
+  readTime:"4 min read",
+  date:"Original piece",
+  body:`
+  <div class="li-post"><span class="li-tag">Storytelling</span>A buyer I spoke with last month told me her old RFP process had a step called "the Tuesday miracle."
+
+Every Tuesday, someone on her team would manually reconcile three spreadsheets that were each supposed to be the source of truth. They weren't. None of them agreed with each other. The "miracle" was getting all three to say the same number by end of day.
+
+She wasn't exaggerating for effect. That was the actual name of the step. It had been the actual name of the step for four years.
+
+I keep thinking about how normal that sounds inside procurement, and how insane it would sound anywhere else. Nobody in finance has a weekly miracle. Nobody in engineering ships "the Tuesday miracle" to production.
+
+We didn't build anything to make procurement glamorous. We built something so the Tuesday miracle doesn't have to happen anymore. That's a smaller pitch than it sounds. It's also the whole point.</div>
+
+  <div class="li-post"><span class="li-tag">Opinion piece</span>Unpopular take: procurement doesn't have a tooling problem.
+
+It has a permission problem.
+
+Most procurement teams already know exactly what's broken. They could list it for you in ninety seconds: the disconnected systems, the manual re-keying, the negotiation playbooks that live in one person's head and leave the building when they do.
+
+What they don't have is the bandwidth to fix it, because fixing it requires time they're spending on the very busywork the broken systems create. It's a loop. You can't think your way out of a process problem while you're still trapped inside the process.
+
+AI's actual job here isn't to be smarter than a procurement director. It's to buy back the four hours a week she'd need to fix the thing she's known was broken since 2019.</div>
+
+  <div class="li-post"><span class="li-tag">Founder-style reflection</span>Every investor meeting in the early days asked some version of the same question: why procurement, of all functions?
+
+It's not the sexy one. Nobody outside the function gets excited about it. There's no consumer analogy to point to.
+
+Here's the honest answer. We picked procurement because it's the function every company has, that almost nobody has properly invested in, doing work that's repetitive enough to automate and consequential enough to matter. That combination is rare. Most categories are either too niche to scale or too automated already to differentiate in.
+
+Procurement teams manage more enterprise spend than almost any other function and run on tools built for a smaller, slower version of the job. That gap is the whole opportunity. We just had to be patient enough to build for a function that doesn't get a keynote slot.</div>
+
+  <div class="li-post"><span class="li-tag">Humorous observation</span>Procurement email thread etiquette, a field guide:
+
+Reply 1: Initial vendor quote. Polite. Optimistic.
+Reply 7: Someone CC's legal "just to keep them in the loop."
+Reply 14: A new stakeholder joins and asks a question that was answered in reply 3.
+Reply 22: The subject line still says "Quick question — pricing" and nobody has the heart to change it.
+Reply 31: Someone replies-all with "+1" to a message that wasn't a question.
+Reply 47: The deal closes. Nobody remembers what the original quick question was.
+
+If your inbox has lived this thread, you already know why we built an agent to handle round one of negotiation. Not because round one is hard. Because round one is forty-seven emails long and you have actual work to do.</div>
+
+  <div class="li-post"><span class="li-tag">Data-driven insight</span>A number that's been sitting with me this week.
+
+Industry estimates put the amount of time procurement teams spend on low-value operational work — chasing approvals, manual entry, status-checking — at somewhere around 80% of the working week.
+
+Read that again slowly. Eighty percent of the week, for a team whose actual job is strategic sourcing, vendor relationships and risk management.
+
+It's not that procurement professionals lack strategic instincts. It's that they've had no time left to use them. The opportunity isn't replacing the 20% where the real thinking happens. It's giving the other 80% back.</div>
+
+  <div class="li-post"><span class="li-tag">Conversational</span>Genuine question for anyone who's worked in procurement, ops or finance:
+
+What's the worst piece of software you've been handed and told "this is how we do it here"?
+
+I'll go first. Early in my career I inherited a vendor tracker that was a single Google Sheet with eleven tabs, three broken formulas nobody dared touch, and a tab literally named "DO NOT DELETE — ASK RAJESH." Rajesh had left the company eighteen months earlier.
+
+Drop yours below. I have a feeling this is going to be a very long, very therapeutic thread.</div>
+  `
+},
+
+emails: {
+  badge:"Inbox Premieres",
+  title:"Meet First Pass",
+  dek:"A fictional three-email campaign for a feature that opens vendor negotiations before a human reads the first quote.",
+  readTime:"5 min read",
+  date:"Original campaign · 3 emails",
+  body:`
+  <div class="email-card">
+    <div class="email-head">
+      <span class="goal">Email 1 · Announcement</span>
+      <div class="subj">Your inbox just got a new negotiator</div>
+      <div class="prev">Preview text: It already opened three conversations while you read this sentence.</div>
+    </div>
+    <div class="email-body">Hi [First Name],
+
+Round one of any vendor negotiation is mostly theatre. An opening quote everyone knows is padded. A counter everyone knows is also padded. Three emails establishing that both sides are, in fact, serious businesses.
+
+First Pass handles that round for you.
+
+It's an AI agent that opens negotiations on your behalf, benchmarked against live market data instead of gut feeling, and hands you the conversation the moment it gets to the part that actually needs a human: trade-offs, relationships, the calls only you can make.
+
+It's live in your workspace today. No setup required for your next three RFQs.
+
+<button type="button" class="email-cta" onclick="return false;">See it in action →</button>
+
+— The Aerchain team</div>
+  </div>
+
+  <div class="email-card">
+    <div class="email-head">
+      <span class="goal">Email 2 · Educational</span>
+      <div class="subj">What actually happens during First Pass</div>
+      <div class="prev">Preview text: Not magic. Just the part of negotiation nobody enjoys, handled.</div>
+    </div>
+    <div class="email-body">Hi [First Name],
+
+A few people asked what's actually happening behind the scenes, so here's the honest version.
+
+First, First Pass pulls category benchmarks from current market data, not last year's contract. Then it drafts an opening position based on those benchmarks plus your historical terms with that vendor. It sends that opening, reads the response, and runs up to two more rounds if the gap is purely procedural — pricing tiers, payment terms, standard clauses.
+
+The second a conversation touches anything strategic — exclusivity, multi-year commitment, a relationship that matters beyond this one deal — it stops and flags you. You decide. It doesn't.
+
+Most teams using First Pass see their negotiators jumping in two to three rounds later than before, with a stronger starting position than they'd have built manually.
+
+It's not replacing the negotiation. It's just not making you sit through the small talk.
+
+<button type="button" class="email-cta" onclick="return false;">Read the full breakdown →</button>
+
+— The Aerchain team</div>
+  </div>
+
+  <div class="email-card">
+    <div class="email-head">
+      <span class="goal">Email 3 · Urgency / Demo invite</span>
+      <div class="subj">One renewal nobody caught. Until now.</div>
+      <div class="prev">Preview text: A contract auto-renewed last quarter because nobody had thirty seconds to check. We'd rather show you the fix.</div>
+    </div>
+    <div class="email-body">Hi [First Name],
+
+A team we work with recently found out, three weeks too late, that a six-figure software contract had quietly auto-renewed. Not because anyone was careless. Because the reminder lived in one person's calendar, and that person was out the week it mattered.
+
+First Pass watches spend patterns continuously, so the renewal nobody flagged gets flagged anyway, six weeks out instead of three weeks too late.
+
+If you want to see what it would have caught in your own contract calendar, we can walk through it live. Twenty minutes, no slides you don't need.
+
+<button type="button" class="email-cta" onclick="return false;">Book 20 minutes →</button>
+
+— The Aerchain team</div>
+  </div>
+  `
+},
+
+shorts: {
+  badge:"Shorts Studio",
+  title:"Made For Scrolling",
+  dek:"Four scripts built for sound-off autoplay and a three-second hook. Spoken language, not narration.",
+  readTime:"5 min read",
+  date:"Original scripts · 4 cuts",
+  body:`
+  <div class="short-card">
+    <div class="short-head"><h4>1. "The Forty-One Tabs"</h4><span class="runtime">~45s</span></div>
+    <div class="short-body">
+      <p class="short-line"><strong>HOOK (0–3s):</strong> "I counted my open tabs during a vendor call. Forty-one."</p>
+      <div class="scene-dir">Scene: person at a desk, screen recording of an absurd number of browser tabs</div>
+      <p class="short-line">Three of them are the same loading screen. One's a spreadsheet someone built a four-million-dollar decision on. Two are Gmail, sorted by a folder system from three jobs ago.</p>
+      <div class="scene-dir">Scene: quick cuts, almost comedic pacing, tabs closing one by one</div>
+      <p class="short-line">This isn't a bad day. This is procurement on a normal Tuesday. So we built something that closes thirty of those tabs for you. Not the four that matter — those, you keep. The other thirty-seven? Gone.</p>
+      <div class="scene-dir">Scene: clean dashboard, single screen, calm</div>
+      <p class="short-line"><strong>CTA:</strong> "Link in bio if your Tuesday looks like this too."</p>
+    </div>
+  </div>
+
+  <div class="short-card">
+    <div class="short-head"><h4>2. "What Is a Spend Operating System, Actually"</h4><span class="runtime">~55s</span></div>
+    <div class="short-body">
+      <p class="short-line"><strong>HOOK (0–3s):</strong> "Nobody can explain what their procurement software actually does. Let's fix that in under a minute."</p>
+      <div class="scene-dir">Scene: presenter, direct to camera, fast cuts between three labelled zones</div>
+      <p class="short-line">Most companies run procurement on five or six tools that don't talk to each other. One for vendor discovery. One for contracts. One spreadsheet nobody admits is load-bearing.</p>
+      <p class="short-line">A spend operating system is just... one system. It watches a request come in, finds the right vendors, runs the first round of negotiation, manages the contract, and tracks the invoice. Same system, whole lifecycle.</p>
+      <div class="scene-dir">Scene: simple animated flow, request to payment, single line, no jargon</div>
+      <p class="short-line">It's not flashy. It's just procurement finally working the way it always should have.</p>
+      <p class="short-line"><strong>CTA:</strong> "Save this if you've ever had to explain your procurement stack to a new hire."</p>
+    </div>
+  </div>
+
+  <div class="short-card">
+    <div class="short-head"><h4>3. "Procurement's Glow-Up"</h4><span class="runtime">~40s</span></div>
+    <div class="short-body">
+      <p class="short-line"><strong>HOOK (0–3s):</strong> "Procurement in 2019 vs. procurement now. No notes."</p>
+      <div class="scene-dir">Scene: split screen, "before" side dim and cluttered, "after" side clean and bright</div>
+      <p class="short-line">2019: a thirty-tab browser, an RFP built from scratch every time, a negotiation that starts cold every single round.</p>
+      <p class="short-line">Now: requests structured automatically, opening offers benchmarked against live market data, renewals flagged six weeks out instead of discovered three weeks late.</p>
+      <div class="scene-dir">Scene: "after" side, single calm dashboard, soft glow accent</div>
+      <p class="short-line">Same job. Wildly different week.</p>
+      <p class="short-line"><strong>CTA:</strong> "Tag someone still living in the 2019 side."</p>
+    </div>
+  </div>
+
+  <div class="short-card">
+    <div class="short-head"><h4>4. "Ask Aerchain: Rapid Fire"</h4><span class="runtime">~50s</span></div>
+    <div class="short-body">
+      <p class="short-line"><strong>HOOK (0–3s):</strong> "Five questions about AI in procurement. Five honest answers. Go."</p>
+      <div class="scene-dir">Scene: rapid Q&A format, question text on screen, instant cut to answer</div>
+      <p class="short-line">"Does it replace procurement teams?" No. It replaces the parts of the job nobody enjoyed anyway.</p>
+      <p class="short-line">"Does it negotiate the whole deal?" No. It opens round one and hands you the part that matters.</p>
+      <p class="short-line">"Is it trained on my data or someone else's?" Yours. Every recommendation is built on your own spend, not a generic average.</p>
+      <p class="short-line">"What if it gets something wrong?" It flags uncertainty instead of guessing. You're always the last call.</p>
+      <p class="short-line">"How long to get started?" Faster than your next vendor call.</p>
+      <div class="scene-dir">Scene: presenter, warm direct-to-camera close</div>
+      <p class="short-line"><strong>CTA:</strong> "Drop your question, we'll answer it in part two."</p>
+    </div>
+  </div>
+  `
+},
+
+coffee: {
+  badge:"Narrative Originals",
+  title:"Coffee With Arc",
+  dek:"A skeptical CFO. An AI procurement agent that isn't trying to sell her anything. One conversation, unscripted in tone if not in fact.",
+  readTime:"6 min read",
+  date:"Original transcript",
+  body:`
+  <p style="color:var(--muted-2);font-size:13px;font-family:'IBM Plex Mono';text-transform:uppercase;letter-spacing:1px;">A fictional transcript. Recorded — informally, and against company policy — over coffee that went cold an hour ago.</p>
+
+  <div class="stage">MEERA, CFO of a mid-size logistics company, has agreed to "ten minutes" with an AI agent named ARC. It has been forty minutes. Neither of them has noticed.</div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker cfo">MEERA</div>
+    <div class="transcript-text">I'll be honest with you. I've sat through four of these pitches this year. They all use the word "revolutionary."</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker arc">ARC</div>
+    <div class="transcript-text">I won't use that word. I don't know if I'm revolutionary. I know I closed forty-one renewal reviews last week and flagged a contract auto-renewing in six weeks that nobody on your team had on a calendar. That's the whole pitch, really.</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker cfo">MEERA</div>
+    <div class="transcript-text">Which contract.</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker arc">ARC</div>
+    <div class="transcript-text">The facilities software. Renews in six weeks at a 9% increase nobody negotiated. I'm not saying cancel it. I'm saying somebody should decide on purpose instead of finding out in the invoice.</div>
+  </div>
+
+  <div class="stage">Meera says nothing for a moment. She checks her phone. She does not, in fact, find the contract, because she does not have it memorized, which is itself the point.</div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker cfo">MEERA</div>
+    <div class="transcript-text">Okay. That's annoying, because that's a good answer. Let me ask you something harder. What happens when you're wrong?</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker arc">ARC</div>
+    <div class="transcript-text">I tell you I'm not sure, and I stop. I don't negotiate the big stuff. I don't sign anything. I don't decide which vendor relationship matters beyond the numbers, because I can't see the parts that don't show up in a spreadsheet — the supplier who helped your team during a shipping crisis two years ago, the one whose quality slipped after their founder left. You know that. I don't.</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker cfo">MEERA</div>
+    <div class="transcript-text">So what do you actually do.</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker arc">ARC</div>
+    <div class="transcript-text">The opening round nobody wants to do. The first quote, the predictable counter, the three emails establishing both sides are serious. I run that against real market benchmarks instead of last year's number plus inflation. Then I hand it to a human right when it gets interesting.</div>
+  </div>
+
+  <div class="stage">A long pause. Meera's coffee has gone fully cold. She doesn't seem to mind.</div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker cfo">MEERA</div>
+    <div class="transcript-text">My team's going to ask if this replaces them.</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker arc">ARC</div>
+    <div class="transcript-text">It replaces the part of the job they'd tell you, off the record, they'd happily never do again. Nobody got into procurement dreaming of re-keying the same number into two systems. <em>I've genuinely never met anyone who has.</em></div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker cfo">MEERA</div>
+    <div class="transcript-text">You can't have met anyone. You're software.</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker arc">ARC</div>
+    <div class="transcript-text">Fair. I've read a great deal of correspondence from people who have. It's close enough to count, in my line of work.</div>
+  </div>
+
+  <div class="stage">Meera laughs, despite herself. She picks up the cold coffee anyway and drinks it.</div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker cfo">MEERA</div>
+    <div class="transcript-text">Fine. Show me the facilities contract. And don't let me find out about the next one from an invoice.</div>
+  </div>
+
+  <div class="transcript-line">
+    <div class="transcript-speaker arc">ARC</div>
+    <div class="transcript-text">That's the job.</div>
+  </div>
+
+  <div class="stage">END.</div>
+  `
+}
+};
+
+const ORDER = ["article1","launch","social","emails","shorts","coffee"];
+/* in-memory read-tracking only, no browser storage used */
+let readStore = {};
+function isRead(id){return !!readStore[id];}
+function markRead(id){readStore[id]=true; const d=document.getElementById('dot-'+id); if(d) d.classList.add('read');}
+
+/* ================= NAV / ROUTING ================= */
+function scrollToRow(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function goHome(){
+  document.getElementById('home').classList.add('active');
+  document.getElementById('reader').classList.remove('active');
+  window.scrollTo({top: lastHomeScroll||0});
+  document.getElementById('progressBar').style.width='0%';
+}
+let lastHomeScroll = 0;
+let currentPiece = null;
+
+function openPiece(id){
+  lastHomeScroll = window.scrollY;
+  currentPiece = id;
+  const p = PIECES[id];
+  const idx = ORDER.indexOf(id);
+  const others = ORDER.filter(x=>x!==id);
+
+  const html = `
+    <article class="reader-hero">
+      <div class="reader-meta-row"><span>${p.badge}</span><span>·</span><span>${p.date}</span></div>
+      <h1>${p.title}</h1>
+      <p class="reader-dek">${p.dek}</p>
+      <div class="reader-stats">
+        <span>${p.readTime}</span>
+        <span id="wordcountStat"></span>
+        <span>Original · Unpublished</span>
+      </div>
+      <button class="bookmark-btn" id="bookmarkBtn" onclick="stampBookmark('${id}')">
+        <span id="bookmarkLabel">${isRead(id)?'Marked as read':'Mark as read'}</span>
+        <span class="stamp-pop" id="stampPop">APPROVED<br>FOR READING</span>
+      </button>
+    </article>
+    <div class="reader-body">${p.body}</div>
+    <div class="continue-row">
+      <h3>Continue Browsing</h3>
+      <div class="row-scroll">
+        ${others.map(oid=>{
+          const op = PIECES[oid];
+          return `<div class="card" tabindex="0" onclick="openPiece('${oid}')">
+            <div class="card-art art-${ORDER.indexOf(oid)+1}"><span class="badge">${op.badge}</span></div>
+            <div class="card-body">
+              <h3>${op.title}</h3>
+              <p class="card-sub">${op.dek}</p>
+            </div>
+            <div class="card-foot"><span class="meta">${op.readTime}</span><span class="bookmark-dot ${isRead(oid)?'read':''}"></span></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('readerContent').innerHTML = html;
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('reader').classList.add('active');
+  window.scrollTo({top:0});
+  if(isRead(id)) document.getElementById('bookmarkBtn').classList.add('stamped');
+  updateProgress();
+}
+
+function stampBookmark(id){
+  markRead(id);
+  document.getElementById('bookmarkLabel').textContent = 'Marked as read';
+  document.getElementById('bookmarkBtn').classList.add('stamped');
+  const pop = document.getElementById('stampPop');
+  pop.classList.remove('fire');
+  void pop.offsetWidth;
+  pop.classList.add('fire');
+}
+
+/* progress bar on reader scroll */
+window.addEventListener('scroll', updateProgress);
+function updateProgress(){
+  const bar = document.getElementById('progressBar');
+  if(!document.getElementById('reader').classList.contains('active')){
+    bar.style.width='0%'; return;
+  }
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight>0 ? Math.min(100,(scrollTop/docHeight)*100) : 0;
+  bar.style.width = pct+'%';
+  if(pct>85 && currentPiece) markRead(currentPiece);
+}
+
+/* ================= SEARCH ================= */
+function toggleSearch(open){
+  const ov = document.getElementById('searchOverlay');
+  if(open){
+    ov.classList.add('active');
+    setTimeout(()=>document.getElementById('searchInput').focus(),50);
+    renderSearch('');
+  } else {
+    ov.classList.remove('active');
+    document.getElementById('searchInput').value='';
+  }
+}
+function renderSearch(q){
+  const res = document.getElementById('searchResults');
+  q = q.toLowerCase().trim();
+  const matches = ORDER.filter(id=>{
+    const p = PIECES[id];
+    return !q || p.title.toLowerCase().includes(q) || p.dek.toLowerCase().includes(q) || p.badge.toLowerCase().includes(q);
+  });
+  if(matches.length===0){
+    res.innerHTML = `<div class="search-result-row">No matches. Try "procurement," "email," or "shorts."</div>`;
+    return;
+  }
+  res.innerHTML = matches.map(id=>{
+    const p = PIECES[id];
+    return `<a href="#" class="search-result-row" onclick="toggleSearch(false);openPiece('${id}');return false;">
+      <span>${p.title}</span><span>${p.badge}</span>
+    </a>`;
+  }).join('');
+}
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') toggleSearch(false);
+  if(e.key==='/' && document.activeElement.tagName!=='INPUT'){
+    e.preventDefault(); toggleSearch(true);
+  }
+});
+
+/* keyboard nav: left/right arrows cycle pieces while reading */
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('reader').classList.contains('active')) return;
+  if(e.key==='ArrowRight'){
+    const idx = ORDER.indexOf(currentPiece);
+    openPiece(ORDER[(idx+1)%ORDER.length]);
+  }
+  if(e.key==='ArrowLeft'){
+    const idx = ORDER.indexOf(currentPiece);
+    openPiece(ORDER[(idx-1+ORDER.length)%ORDER.length]);
+  }
+});
+</script>
+</body>
+</html>
